@@ -6,6 +6,8 @@
 #include <initializer_list>
 #include <memory>
 
+#include "logging.h"
+
 #define DEBUG 
 
 
@@ -60,6 +62,7 @@ DynamicArray<Dtype>::DynamicArray(std::initializer_list<Dtype> init_values)
 {
   #ifdef DEBUG 
   std::cout << "capacity : " << m_capacity << "\nsize : " << m_size << "\n"; 
+  NEWLINE;
   #endif
   
   // m_buffer = new Dtype[m_capacity];
@@ -115,52 +118,62 @@ void DynamicArray<Dtype>::pushBack(Dtype value){
   
 }
 
-// template <typename Dtype>
-// void DynamicArray<Dtype>::insert(int position , Dtype value){
-//   /*
-//   Case1 -> if the capacity <= size -> allocate new array with capacity  *= 2
-//   Case2 -> capacity is more than enough -> allocate new array with given capacity and std::copy
-//   */
-//   #ifdef DEBUG
-//   std::cout << 
-//   #endif
+template <typename Dtype>
+void DynamicArray<Dtype>::insert(int position , Dtype value){
+  /*
+  Case1 -> if the capacity <= size -> allocate new array with capacity  *= 2
+  Case2 -> capacity is more than enough -> allocate new array with given capacity and std::copy
+  */
 
-//   if(position > m_size || position >= 0){
-//     std::cout << "Illegal position : " << position << "\n";  
-//   }
-//   else{
-//     if(m_capacity <= m_size){
+  #ifdef DEBUG
+  std::cout << "Current Capacity : " << m_capacity << "\n";
+  std::cout << "Current Size : " << m_size << "\n";
+  NEWLINE;
+  #endif
+
+  if(position > m_size || position < 0){
+    std::cout << "Illegal position : " << position << "\n"; 
+    NEWLINE;
+  }
+  else{
+    if(m_capacity <= m_size){
       
-//       m_capacity *= 2;
-//       #ifdef DEBUG
-//       std::cout << "Allocating new memory slab of size : " << m_capacity << "\n";
-//       #endif
+      m_capacity *= 2;
+      m_size+= 1;
 
-//       Dtype* temp_buffer = new Dtype[m_capacity];
-//       m_size++;
-//       std::copy(m_buffer , m_buffer + position , temp_buffer);
-//       temp_buffer[position] = value;
-//       std::copy(m_buffer + position , m_buffer + m_size , temp_buffer + position + 1);
+      #ifdef DEBUG
+      std::cout << "Allocating new memory slab of size : " << m_capacity << "\n";
+      NEWLINE;
+      #endif
+
+      // Dtype* temp_buffer = new Dtype[m_capacity];
+      std::unique_ptr<Dtype[]> temp_buffer = std::make_unique<Dtype[]>(m_capacity);
       
-//       delete [] m_buffer;
-//       m_buffer = temp_buffer;
-//       temp_buffer = nullptr;
-
-//     }
-
-//     else{
-//       Dtype* temp_buffer = new Dtype[m_capacity];
-//       m_size++;
-//       std::copy(m_buffer , m_buffer + position , temp_buffer);
-//       temp_buffer[position] = value;
-//       std::copy(m_buffer + position+1 , m_buffer + m_size , temp_buffer + position+1);
+      std::copy(m_buffer.get() , m_buffer.get() + position-1 , temp_buffer.get());
       
-//       delete [] m_buffer;
-//       m_buffer = temp_buffer;
-//       temp_buffer = nullptr;
-//     }
-//   }
-// }
+      temp_buffer[position-1] = value;
+      std::copy(m_buffer.get() + position-1 , m_buffer.get() + m_size , temp_buffer.get() + position);
+      
+      m_buffer = std::move(temp_buffer);
+
+    }
+
+    else{
+      // Dtype* temp_buffer = new Dtype[m_capacity];
+      std::unique_ptr<Dtype[]> temp_buffer = std::make_unique<Dtype[]>(m_capacity);
+      
+      m_size+=1;
+      
+      std::copy(m_buffer.get() , m_buffer.get() + position-1 , temp_buffer.get());
+      
+      temp_buffer[position-1] = value;
+      
+      std::copy(m_buffer.get() + position-1 , m_buffer.get() + m_size , temp_buffer.get() + position);
+      
+      m_buffer = std::move(temp_buffer);
+    }
+  }
+}
 
 
 }
