@@ -62,11 +62,14 @@ void push_back_test(){
 
 // }
 
-// void push_front_test(){
-  
-//   DynamicArray<int> int_da = {1,2,3,4};
-  
-// }
+void push_front_test(){
+  DynamicArray<int> int_da = {1,2,3,4};
+  for(int i= 0 ; i < 10 ; i++){
+
+    int_da.pushFront(i);
+  } 
+  int_da.printElements();
+}
 
 void info_test(){
   DynamicArray<int> int_da = {1,2,3,4 , 5 , 6};
@@ -81,5 +84,7 @@ int main(){
   // push_back_test();
   // insertion_test();
   // info_test();
-  insertion_test_2();
+  // insertion_test_2();
+
+  push_front_test();
 }
