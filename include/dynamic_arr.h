@@ -113,6 +113,26 @@ void DynamicArray<Dtype>::pushBack(Dtype value){
 }
 
 template <typename Dtype>
+void DynamicArray<Dtype>::pushFront(Dtype value){
+  /*
+  Case1 -> if size >= capacity -> cap *= 2 -> allocate new arr
+  Case2 -> normal case
+  */
+
+  m_size += 1;
+
+  if(m_size >= m_capacity){
+    m_capacity *= 2;    
+  }
+
+  std::unique_ptr<Dtype[]> temp_buffer = std::make_unique<Dtype[]>(m_capacity);
+  temp_buffer[0] = value;
+  std::copy(m_buffer.get() , m_buffer.get() + m_size-1 , temp_buffer.get()+1); 
+  m_buffer = std::move(temp_buffer);
+}
+
+
+template <typename Dtype>
 void DynamicArray<Dtype>::insert(int position , Dtype value){
   /*
   Case1 -> if the capacity <= size -> allocate new array with capacity  *= 2
@@ -129,6 +149,15 @@ void DynamicArray<Dtype>::insert(int position , Dtype value){
     std::cout << "Illegal position : " << position << "\n"; 
     NEWLINE;
   }
+
+  else if(position == 0){
+    pushFront(value);
+  }
+
+  else if(position == m_size-1){
+    pushBack(value);
+  }
+
   else{
     if(m_capacity <= m_size){
       
