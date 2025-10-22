@@ -8,7 +8,7 @@
 
 #include "logging.h"
 
-#define DEBUG 
+// #define DEBUG 
 
 
 namespace stlpp{
@@ -51,7 +51,6 @@ public:
 
 template<typename Dtype>
 DynamicArray<Dtype>::DynamicArray(){
-  // m_buffer = new Dtype[m_capacity];
   m_buffer = std::make_unique<Dtype[]>(m_capacity);
 }
 
@@ -65,7 +64,6 @@ DynamicArray<Dtype>::DynamicArray(std::initializer_list<Dtype> init_values)
   NEWLINE;
   #endif
   
-  // m_buffer = new Dtype[m_capacity];
   m_buffer = std::make_unique<Dtype[]>(m_capacity);
 
   std::copy(init_values.begin() , init_values.end() , m_buffer.get());
@@ -101,14 +99,10 @@ void DynamicArray<Dtype>::pushBack(Dtype value){
     std::cout << "Allocating new memory slab of size : " << m_capacity << "\n";
     #endif
 
-    // Dtype* new_buffer = new Dtype[m_capacity];
     
     std::unique_ptr<Dtype[]> new_buffer = std::make_unique<Dtype[]>(m_capacity);
     std::copy(m_buffer.get() , m_buffer.get() + m_size , new_buffer.get());
     
-    // delete [] m_buffer;
-    // m_buffer = new_buffer;
-    // new_buffer = nullptr;
 
     m_buffer = std::move(new_buffer);
   }
@@ -146,7 +140,6 @@ void DynamicArray<Dtype>::insert(int position , Dtype value){
       NEWLINE;
       #endif
 
-      // Dtype* temp_buffer = new Dtype[m_capacity];
       std::unique_ptr<Dtype[]> temp_buffer = std::make_unique<Dtype[]>(m_capacity);
       
       std::copy(m_buffer.get() , m_buffer.get() + position-1 , temp_buffer.get());
@@ -159,7 +152,6 @@ void DynamicArray<Dtype>::insert(int position , Dtype value){
     }
 
     else{
-      // Dtype* temp_buffer = new Dtype[m_capacity];
       std::unique_ptr<Dtype[]> temp_buffer = std::make_unique<Dtype[]>(m_capacity);
       
       m_size+=1;
@@ -173,7 +165,17 @@ void DynamicArray<Dtype>::insert(int position , Dtype value){
       m_buffer = std::move(temp_buffer);
     }
   }
+
 }
 
+template <typename Dtype>
+int32_t DynamicArray<Dtype>::getSize(){
+  return m_size;
+}
+
+template <typename Dtype>
+int32_t DynamicArray<Dtype>::getCapacity(){
+  return m_capacity;
+}
 
 }
