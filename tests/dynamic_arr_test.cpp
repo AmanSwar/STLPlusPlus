@@ -1,4 +1,5 @@
 #include "../include/dynamic_arr.h"
+#include <cstdint>
 
 using namespace stlpp;
 
@@ -12,7 +13,7 @@ void init_test(){
 }
 
 
-void insertion_test(){
+void insertion_test_1(){
   DynamicArray<int> int_da = {1,2,3,4};
   
   int generalPosition = 3;
@@ -27,6 +28,18 @@ void insertion_test(){
 
   int_da.printElements();
 
+}
+
+void insertion_test_2(){ 
+  DynamicArray<int> int_da = {1,2,3,4,5,6};
+  int32_t arraySize = int_da.getSize();
+
+  for(int i =0  ; i < 100 ; i++){
+    int currentPosition = i % (arraySize-1);
+    int_da.insert(currentPosition, i * i);
+  }
+
+  int_da.printElements();
 }
 
 void push_back_test(){
@@ -67,5 +80,6 @@ int main(){
   // init_test();
   // push_back_test();
   // insertion_test();
-  info_test();
+  // info_test();
+  insertion_test_2();
 }
