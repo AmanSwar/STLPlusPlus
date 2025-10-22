@@ -13,7 +13,7 @@ void init_bench_da(){
   }
   auto end = std::chrono::high_resolution_clock::now();
   std::chrono::duration<double, std::milli> elapsed_ms = end - start;
-  std::cout << "Elapsed time: " << elapsed_ms.count() << " ms\n";
+  std::cout << "Elapsed time (DynamicArray): " << elapsed_ms.count() << " ms\n";
 }
 
 void init_bench_vector(){
@@ -23,11 +23,45 @@ void init_bench_vector(){
   }
   auto end = std::chrono::high_resolution_clock::now();
   std::chrono::duration<double, std::milli> elapsed_ms = end - start;
-  std::cout << "Elapsed time: " << elapsed_ms.count() << " ms\n";
+  std::cout << "Elapsed time (Vector): " << elapsed_ms.count() << " ms\n";
 }
+
+
+void push_element_da(){
+  DynamicArray<int> int_da = {1,2,3,4};
+
+  auto start = std::chrono::high_resolution_clock::now();
+  for(int i = 0; i < 1000 ; i++ ){
+    int_da.pushBack(i*i);
+  }
+
+  auto end = std::chrono::high_resolution_clock::now();
+  std::chrono::duration<double, std::milli> elapsed_ms = end - start;
+  std::cout << "Push benchmark - Elapsed time (DynamicArray): " << elapsed_ms.count() << " ms\n";
+
+}
+
+
+void push_element_vector(){
+  std::vector<int> int_vector = {1,2,3,4};
+
+  auto start = std::chrono::high_resolution_clock::now();
+  for(int i = 0; i < 1000 ; i++ ){
+    int_vector.emplace_back(i*i);
+  }
+
+  auto end = std::chrono::high_resolution_clock::now();
+  std::chrono::duration<double, std::milli> elapsed_ms = end - start;
+  std::cout << "Push benchmark - Elapsed time (Vector): " << elapsed_ms.count() << " ms\n";
+
+}
+
 
 int main(){
 
-  init_bench_da();
-  init_bench_vector();
+  // init_bench_da();
+  // init_bench_vector();
+
+  push_element_da();
+  push_element_vector();
 }
