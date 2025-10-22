@@ -41,9 +41,31 @@ void push_back_test(){
   int_da.printElements();
 }
 
+
+// void pop_back_test(){
+  
+//   DynamicArray<int> int_da = {1,2,3,4};
+//   int element = int_da.popBack();
+
+// }
+
+// void push_front_test(){
+  
+//   DynamicArray<int> int_da = {1,2,3,4};
+  
+// }
+
+void info_test(){
+  DynamicArray<int> int_da = {1,2,3,4 , 5 , 6};
+  std::cout << int_da.getSize() << std::endl;
+  std::cout << int_da.getCapacity();
+}
+
+
 int main(){
 
   // init_test();
   // push_back_test();
-  insertion_test();
+  // insertion_test();
+  info_test();
 }
